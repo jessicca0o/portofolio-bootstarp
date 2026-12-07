@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jessicca Dian Anggraini — Portofolio TJKT</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- File CSS Custom Terpisah -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="position-relative overflow-x-hidden">
+
+  <!-- =========================================================
+       DEKORASI LATAR BELAKANG: IKAN & SPARKLE BETERBANGAN (#95b8d1)
+  ========================================================== -->
+  <div class="bg-decoration-layer" aria-hidden="true">
+    <!-- Ambient Soft Glows -->
+    <div class="ambient-glow glow-top-left float-slow"></div>
+    <div class="ambient-glow glow-mid-right float-reverse"></div>
+    <div class="ambient-glow glow-bottom-left float-slow"></div>
+
+    <!-- Sparkle Kiri Atas -->
+    <svg class="floating-accent accent-sparkle-1 sparkle-twinkle" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+    </svg>
+
+    <!-- Ikan Kanan Atas (Menghadap Kiri) -->
+    <svg class="floating-accent accent-fish-1 swim-left" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 10C18.5 5 12 4 6 10C12 16 18.5 15 22 10Z" fill="currentColor" fill-opacity="0.22" />
+      <path d="M22 10L28 5.5V14.5L22 10Z" fill="currentColor" fill-opacity="0.35" />
+      <circle cx="10.5" cy="9.5" r="1" fill="currentColor" />
+    </svg>
+
+    <!-- Ikan Kiri Tengah (Menghadap Kanan) -->
+    <svg class="floating-accent accent-fish-2 swim-right" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 10C13.5 5 20 4 26 10C20 16 13.5 15 10 10Z" fill="currentColor" fill-opacity="0.22" />
+      <path d="M10 10L4 5.5V14.5L10 10Z" fill="currentColor" fill-opacity="0.35" />
+      <circle cx="21.5" cy="9.5" r="1" fill="currentColor" />
+    </svg>
+
+    <!-- Sparkle Kanan Tengah -->
+    <svg class="floating-accent accent-sparkle-2 sparkle-twinkle-delay" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+    </svg>
+
+    <!-- Sparkle Kiri Bawah -->
+    <svg class="floating-accent accent-sparkle-3 sparkle-twinkle" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+    </svg>
+
+    <!-- Ikan Kanan Bawah (Menghadap Kiri) -->
+    <svg class="floating-accent accent-fish-3 swim-left" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 10C18.5 5 12 4 6 10C12 16 18.5 15 22 10Z" fill="currentColor" fill-opacity="0.22" />
+      <path d="M22 10L28 5.5V14.5L22 10Z" fill="currentColor" fill-opacity="0.35" />
+      <circle cx="10.5" cy="9.5" r="1" fill="currentColor" />
+    </svg>
+
+    <!-- Container Partikel Ikan & Sparkle Beterbangan Dinamis -->
+    <div id="floating-accents" class="position-absolute top-0 start-0 w-100 h-100"></div>
+  </div>
+
+  <!-- =========================================================
+       1. BOOTSTRAP STICKY NAVBAR (Kiri: JESSICCA. | Tengah: Menu | Kanan: ID | EN)
+  ========================================================== -->
+  <nav class="navbar navbar-expand-md sticky-top glass-nav crisp-border-bottom py-2 py-sm-3">
+    <div class="container">
+      <!-- Brand Name -->
+      <a href="#home" class="navbar-brand font-display fw-bold fs-3 text-ink d-flex align-items-center gap-1 m-0">
+        <span class="brand-logo-box px-3 py-1 rounded-3">JESSICCA</span>
+        <span class="text-brand-dark fs-2 lh-1">.</span>
+      </a>
+
+      <!-- Pengatur Bahasa (ID | EN) + Toggler Mobile -->
+      <div class="d-flex align-items-center gap-2 order-md-3">
+        <div class="lang-switcher-pill d-inline-flex align-items-center p-1 rounded-pill bg-white" role="group" aria-label="Language Switcher">
+          <button
+            type="button"
+            onclick="setLanguage('id')"
+            id="btn-lang-id"
+            class="btn btn-sm lang-btn active-lang rounded-pill px-3 py-1 fw-bold"
+          >
+            ID
+          </button>
+          <button
+            type="button"
+            onclick="setLanguage('en')"
+            id="btn-lang-en"
+            class="btn btn-sm lang-btn rounded-pill px-3 py-1 fw-bold"
+          >
+            EN
+          </button>
+        </div>
+
+        <!-- Bootstrap Mobile Toggler -->
+        <button
+          class="navbar-toggler crisp-toggler d-md-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menu Navigasi Bootstrap Collapse -->
+      <div class="collapse navbar-collapse justify-content-center order-md-2 mt-3 mt-md-0" id="navbarNav">
+        <ul class="navbar-nav gap-1 gap-lg-3 fw-bold">
+          <li class="nav-item">
+            <a href="#about" data-i18n="navAbout" class="nav-link nav-pill-link px-3 py-2 rounded-3">Tentang</a>
+          </li>
+          <li class="nav-item">
+            <a href="#projects" data-i18n="navProjects" class="nav-link nav-pill-link px-3 py-2 rounded-3">Projek</a>
+          </li>
+          <li class="nav-item">
+            <a href="#skills" data-i18n="navSkills" class="nav-link nav-pill-link px-3 py-2 rounded-3">Skill</a>
+          </li>
+          <li class="nav-item">
+            <a href="#certificates" data-i18n="navCerts" class="nav-link nav-pill-link px-3 py-2 rounded-3">Sertifikat</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" data-i18n="navContact" class="nav-link nav-pill-link px-3 py-2 rounded-3">Kontak</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       KONTEN UTAMA (BOOTSTRAP CONTAINER & GRID SYSTEM)
+  ========================================================== -->
+  <main class="container py-5">
+
+    <!-- =========================================================
+         2. HERO SECTION (Kiri: pp.jpeg | Kanan: Perkenalan)
+    ========================================================== -->
+    <section id="home" class="portfolio-section pt-2 pt-md-4">
+      <div class="row align-items-center g-5">
+        
+        <!-- KOLOM KIRI: Foto Profil (pp.jpeg) + Aksen Ikan & Sparkle -->
+        <div class="col-12 col-lg-5 d-flex justify-content-center">
+          <div class="hero-avatar-wrapper position-relative">
+            <!-- Sparkle & Ikan di Sekitar Foto -->
+            <svg class="hero-sparkle-top sparkle-twinkle" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+            </svg>
+            <svg class="hero-fish-side swim-right" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 10C13.5 5 20 4 26 10C20 16 13.5 15 10 10Z" fill="currentColor" fill-opacity="0.25" />
+              <path d="M10 10L4 5.5V14.5L10 10Z" fill="currentColor" fill-opacity="0.4" />
+              <circle cx="21.5" cy="9.5" r="1" fill="currentColor" />
+            </svg>
+            <svg class="hero-sparkle-bottom sparkle-twinkle-delay" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+            </svg>
+
+            <!-- Bingkai Foto Utama -->
+            <div class="avatar-frame bg-white p-2 shadow-offset-brand-lg">
+              <img
+                src="pp.jpeg"
+                alt="Jessicca Dian Anggraini"
+                class="w-100 h-100 object-fit-cover avatar-img"
+                onerror="this.onerror=null; this.src=getFallbackAvatarSVG();"
+              />
+            </div>
+
+            <!-- Badge Sekolah Kiri Bawah -->
+            <div class="floating-badge badge-bottom-left bg-brand-soft px-3 py-2 rounded-4 d-flex align-items-center gap-2 float-badge-slow">
+              <span class="status-dot"></span>
+              <span class="small fw-bold text-ink">SMKN 1 Blitar</span>
+            </div>
+
+            <!-- Badge Jurusan Kanan Atas -->
+            <div class="floating-badge badge-top-right bg-brand px-3 py-2 rounded-4 float-badge-reverse">
+              <span class="small fw-bold text-ink">TJKT Student</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: Perkenalan Saya -->
+        <div class="col-12 col-lg-7 text-center text-lg-start">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-brand text-ink small fw-bold crisp-badge mb-3">
+            <span>👋</span>
+            <span data-i18n="heroGreeting">Halo, Perkenalkan Saya</span>
+          </div>
+
+          <h1 class="font-display display-5 fw-bold text-ink mb-3 hero-title">
+            JESSICCA DIAN ANGGRAINI
+          </h1>
+
+          <div class="mb-3">
+            <span data-i18n="heroSubtitle" class="d-inline-block px-3 py-2 rounded-4 bg-brand-soft text-ink fw-bold crisp-border">
+              Siswa SMKN 1 Blitar • Jurusan TJKT
+            </span>
+          </div>
+
+          <p data-i18n="heroDesc" class="text-ink-muted fs-5 lh-base fw-medium mb-4">
+            Selamat datang di portofolio digital saya. Saya adalah pelajar yang antusias mendalami teknologi jaringan komputer, manajemen basis data (database), serta pengembangan sistem aplikasi kasir yang terstruktur dan mudah digunakan.
+          </p>
+
+          <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+            <a href="#projects" class="btn tactile-btn btn-brand-primary px-4 py-3 rounded-4 fw-bold d-inline-flex align-items-center gap-2">
+              <span data-i18n="heroBtnProjects">Lihat Projek</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <a href="#contact" class="btn tactile-btn btn-brand-white px-4 py-3 rounded-4 fw-bold d-inline-flex align-items-center gap-2">
+              <span data-i18n="heroBtnContact">Hubungi Saya</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT ME SECTION (Tentang Saya)
+    ========================================================== -->
+    <section id="about" class="portfolio-section">
+      <div class="crisp-card bg-white p-4 p-sm-5 shadow-offset-brand-lg">
+        <div class="col-lg-10">
+          <span data-i18n="aboutBadge" class="badge rounded-pill bg-brand-soft text-ink px-3 py-2 text-uppercase fw-bold crisp-border mb-3">
+            Tentang Saya
+          </span>
+
+          <h2 data-i18n="aboutTitle" class="font-display fw-bold text-ink h2 mb-3">
+            Mengenal Lebih Dekat Perjalanan Belajar Saya
+          </h2>
+
+          <p data-i18n="aboutPara1" class="text-ink-muted fs-5 lh-base fw-medium mb-3">
+            Halo! Saya <strong class="text-ink fw-bold">Jessicca Dian Anggraini</strong>, siswa aktif di <strong class="text-ink fw-bold">SMKN 1 Blitar</strong> jurusan <strong class="text-ink fw-bold">TJKT (Teknik Jaringan Komputer dan Telekomunikasi)</strong>. Saya memiliki minat besar pada arsitektur jaringan komputer, manajemen database, dan pembuatan sistem kasir yang praktis.
+          </p>
+
+          <p data-i18n="aboutPara2" class="text-ink-muted fs-5 lh-base fw-medium mb-4">
+            Melalui pembelajaran praktik di sekolah, saya terbiasa mengonfigurasi perangkat jaringan, merancang relasi tabel basis data, serta membangun alur transaksi kasir yang rapi dan akurat.
+          </p>
+
+          <!-- 3 Info Chips Grid Bootstrap -->
+          <div class="row g-3">
+            <div class="col-12 col-sm-4">
+              <div class="p-3 rounded-4 bg-brand-tint crisp-border d-flex align-items-center gap-3 h-100">
+                <span class="fs-4">🏫</span>
+                <div>
+                  <div data-i18n="badgeSchoolLabel" class="small fw-bold text-uppercase text-ink-muted" style="font-size: 0.7rem;">Sekolah</div>
+                  <div class="fw-bold text-ink small">SMKN 1 Blitar</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-4">
+              <div class="p-3 rounded-4 bg-brand-soft crisp-border d-flex align-items-center gap-3 h-100">
+                <span class="fs-4">🌐</span>
+                <div>
+                  <div data-i18n="badgeMajorLabel" class="small fw-bold text-uppercase text-ink-muted" style="font-size: 0.7rem;">Jurusan</div>
+                  <div class="fw-bold text-ink small">TJKT</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-4">
+              <div class="p-3 rounded-4 bg-brand-mid crisp-border d-flex align-items-center gap-3 h-100">
+                <span class="fs-4">🗄️</span>
+                <div>
+                  <div data-i18n="badgeFocusLabel" class="small fw-bold text-uppercase text-ink-muted" style="font-size: 0.7rem;">Fokus</div>
+                  <div data-i18n="badgeFocusValue" class="fw-bold text-ink small">Jaringan & Database</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PROJECTS SECTION (2 Kolom Bootstrap: kasir.jpeg & database.jpeg)
+    ========================================================== -->
+    <section id="projects" class="portfolio-section">
+      <div class="text-center mx-auto mb-5" style="max-width: 650px;">
+        <span data-i18n="projBadge" class="badge rounded-pill bg-brand text-ink px-3 py-2 text-uppercase fw-bold crisp-badge mb-3">
+          Karya & Praktik
+        </span>
+        <h2 data-i18n="projTitle" class="font-display fw-bold text-ink h1 mb-2">
+          Projek Saya
+        </h2>
+        <p data-i18n="projSubtitle" class="text-ink-muted fw-medium mb-0">
+          Implementasi sistem kasir dan manajemen basis data yang saya kerjakan dalam praktik kejuruan.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- PROJEK 1: kasir.jpeg -->
+        <div class="col-12 col-md-6">
+          <div class="card crisp-card bg-white h-100 overflow-hidden shadow-offset-brand project-card">
+            <div class="project-media-box position-relative bg-brand-tint crisp-border-bottom overflow-hidden cursor-pointer"
+                 onclick="openModal('kasir.jpeg', document.getElementById('proj1-title').innerText, getFallbackKasirSVG())">
+              <img
+                src="kasir.jpeg"
+                alt="Projek Kasir"
+                class="w-100 h-100 object-fit-cover zoom-img"
+                onerror="this.onerror=null; this.src=getFallbackKasirSVG();"
+              />
+              <button type="button" class="btn btn-sm bg-white text-ink fw-bold crisp-badge preview-zoom-btn d-inline-flex align-items-center gap-1">
+                <span>🔍</span>
+                <span data-i18n="btnPreview">Perbesar Gambar</span>
+              </button>
+            </div>
+
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge rounded-pill bg-brand text-ink fw-bold border border-dark mb-2" data-i18n="proj1Tag">
+                  Aplikasi Point of Sale
+                </span>
+                <h3 id="proj1-title" data-i18n="proj1Title" class="font-display h4 fw-bold text-ink mb-2">
+                  Sistem Aplikasi Kasir
+                </h3>
+                <p data-i18n="proj1Desc" class="text-ink-muted small lh-base fw-medium mb-3">
+                  Pengembangan antarmuka dan alur kerja kasir yang mencakup input data produk, perhitungan total belanja secara otomatis, pencatatan pembayaran, hingga proses checkout transaksi yang cepat dan akurat.
+                </p>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 pt-2">
+                <span class="badge rounded-3 bg-brand-tint text-ink fw-bold border border-dark">kasir.jpeg</span>
+                <span class="badge rounded-3 bg-brand-soft text-ink fw-bold">POS Workflow</span>
+                <span class="badge rounded-3 bg-brand-mid text-ink fw-bold">Checkout System</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJEK 2: database.jpeg -->
+        <div class="col-12 col-md-6">
+          <div class="card crisp-card bg-white h-100 overflow-hidden shadow-offset-brand project-card">
+            <div class="project-media-box position-relative bg-brand-tint crisp-border-bottom overflow-hidden cursor-pointer"
+                 onclick="openModal('database.jpeg', document.getElementById('proj2-title').innerText, getFallbackDatabaseSVG())">
+              <img
+                src="database.jpeg"
+                alt="Projek Database"
+                class="w-100 h-100 object-fit-cover zoom-img"
+                onerror="this.onerror=null; this.src=getFallbackDatabaseSVG();"
+              />
+              <button type="button" class="btn btn-sm bg-white text-ink fw-bold crisp-badge preview-zoom-btn d-inline-flex align-items-center gap-1">
+                <span>🔍</span>
+                <span data-i18n="btnPreview">Perbesar Gambar</span>
+              </button>
+            </div>
+
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge rounded-pill bg-brand-soft text-ink fw-bold border border-dark mb-2" data-i18n="proj2Tag">
+                  Basis Data Relasional
+                </span>
+                <h3 id="proj2-title" data-i18n="proj2Title" class="font-display h4 fw-bold text-ink mb-2">
+                  Perancangan & Manajemen Database
+                </h3>
+                <p data-i18n="proj2Desc" class="text-ink-muted small lh-base fw-medium mb-3">
+                  Perancangan struktur tabel relasional, pembuatan kueri SQL, serta pengelolaan penyimpanan data barang, stok inventaris, dan riwayat transaksi agar mendukung operasional kasir secara terstruktur.
+                </p>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 pt-2">
+                <span class="badge rounded-3 bg-brand-tint text-ink fw-bold border border-dark">database.jpeg</span>
+                <span class="badge rounded-3 bg-brand-soft text-ink fw-bold">Relational Tables</span>
+                <span class="badge rounded-3 bg-brand-mid text-ink fw-bold">SQL Queries</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SKILLS SECTION (4 Kolom Bootstrap — TANPA PERSENTASE)
+    ========================================================== -->
+    <section id="skills" class="portfolio-section">
+      <div class="text-center mx-auto mb-5" style="max-width: 650px;">
+        <span data-i18n="skillsBadge" class="badge rounded-pill bg-brand-soft text-ink px-3 py-2 text-uppercase fw-bold crisp-border mb-3">
+          Kompetensi TJKT
+        </span>
+        <h2 data-i18n="skillsTitle" class="font-display fw-bold text-ink h1 mb-2">
+          Keahlian
+        </h2>
+        <p data-i18n="skillsSubtitle" class="text-ink-muted fw-medium mb-0">
+          Keterampilan teknis dan praktis di bidang jaringan komputer, database, serta sistem kasir.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Skill 1 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card crisp-card-sm bg-white p-4 h-100 shadow-offset-brand d-flex flex-column justify-content-between">
+            <div>
+              <div class="skill-icon-box bg-brand crisp-border rounded-4 d-flex align-items-center justify-content-center fs-4 mb-3">
+                📡
+              </div>
+              <h3 data-i18n="skill1Title" class="font-display h5 fw-bold text-ink mb-2">
+                Jaringan Komputer & Mikrotik
+              </h3>
+              <p data-i18n="skill1Desc" class="text-ink-muted small lh-base fw-medium">
+                Instalasi LAN/WLAN, pengalamatan IP, pengkabelan jaringan terstruktur, serta konfigurasi dasar router Mikrotik.
+              </p>
+            </div>
+            <div class="d-flex flex-wrap gap-1 pt-3">
+              <span class="badge bg-brand-tint text-ink fw-bold">LAN / WLAN</span>
+              <span class="badge bg-brand-tint text-ink fw-bold">Mikrotik</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card crisp-card-sm bg-white p-4 h-100 shadow-offset-brand d-flex flex-column justify-content-between">
+            <div>
+              <div class="skill-icon-box bg-brand-mid crisp-border rounded-4 d-flex align-items-center justify-content-center fs-4 mb-3">
+                🗄️
+              </div>
+              <h3 data-i18n="skill2Title" class="font-display h5 fw-bold text-ink mb-2">
+                Manajemen Database & SQL
+              </h3>
+              <p data-i18n="skill2Desc" class="text-ink-muted small lh-base fw-medium">
+                Merancang relasi tabel (ERD), menyusun kueri SQL, dan mengelola integritas basis data untuk kebutuhan aplikasi.
+              </p>
+            </div>
+            <div class="d-flex flex-wrap gap-1 pt-3">
+              <span class="badge bg-brand-tint text-ink fw-bold">MySQL / SQL</span>
+              <span class="badge bg-brand-tint text-ink fw-bold">ERD Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card crisp-card-sm bg-white p-4 h-100 shadow-offset-brand d-flex flex-column justify-content-between">
+            <div>
+              <div class="skill-icon-box bg-brand-soft crisp-border rounded-4 d-flex align-items-center justify-content-center fs-4 mb-3">
+                🧾
+              </div>
+              <h3 data-i18n="skill3Title" class="font-display h5 fw-bold text-ink mb-2">
+                Sistem Kasir / POS
+              </h3>
+              <p data-i18n="skill3Desc" class="text-ink-muted small lh-base fw-medium">
+                Pengelolaan alur transaksi penjualan, pendataan stok barang masuk-keluar, dan pencatatan laporan kasir.
+              </p>
+            </div>
+            <div class="d-flex flex-wrap gap-1 pt-3">
+              <span class="badge bg-brand-tint text-ink fw-bold">POS System</span>
+              <span class="badge bg-brand-tint text-ink fw-bold">Inventory</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card crisp-card-sm bg-white p-4 h-100 shadow-offset-brand d-flex flex-column justify-content-between">
+            <div>
+              <div class="skill-icon-box bg-brand crisp-border rounded-4 d-flex align-items-center justify-content-center fs-4 mb-3">
+                🛠️
+              </div>
+              <h3 data-i18n="skill4Title" class="font-display h5 fw-bold text-ink mb-2">
+                Perakitan & Troubleshooting Hardware
+              </h3>
+              <p data-i18n="skill4Desc" class="text-ink-muted small lh-base fw-medium">
+                Perakitan komponen PC, instalasi sistem operasi, serta diagnosis dan perbaikan gangguan perangkat keras.
+              </p>
+            </div>
+            <div class="d-flex flex-wrap gap-1 pt-3">
+              <span class="badge bg-brand-tint text-ink fw-bold">PC Assembly</span>
+              <span class="badge bg-brand-tint text-ink fw-bold">OS Setup</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CERTIFICATES SECTION (sertif1.jpeg & sertif-olim.jpeg)
+    ========================================================== -->
+    <section id="certificates" class="portfolio-section">
+      <div class="text-center mx-auto mb-5" style="max-width: 650px;">
+        <span data-i18n="certsBadge" class="badge rounded-pill bg-brand text-ink px-3 py-2 text-uppercase fw-bold crisp-badge mb-3">
+          Pencapaian & Partisipasi
+        </span>
+        <h2 data-i18n="certsTitle" class="font-display fw-bold text-ink h1 mb-2">
+          Sertifikat
+        </h2>
+        <p data-i18n="certsSubtitle" class="text-ink-muted fw-medium mb-0">
+          Dokumentasi penghargaan kompetensi dan keikutsertaan dalam kegiatan olimpiade.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Kartu Sertifikat 1: sertif1.jpeg -->
+        <div class="col-12 col-md-6">
+          <div class="card crisp-card bg-white p-4 h-100 shadow-offset-brand d-flex flex-column justify-content-between cert-card">
+            <div>
+              <div class="cert-media-box position-relative rounded-4 overflow-hidden bg-brand-tint crisp-border mb-4 cursor-pointer"
+                   onclick="openModal('sertif1.jpeg', document.getElementById('cert1-title').innerText, getFallbackCert1SVG())">
+                <img
+                  src="sertif1.jpeg"
+                  alt="Sertifikat Jessicca"
+                  class="w-100 h-100 object-fit-cover zoom-img"
+                  onerror="this.onerror=null; this.src=getFallbackCert1SVG();"
+                />
+                <div class="cert-overlay d-flex align-items-center justify-content-center">
+                  <span class="badge rounded-pill bg-white text-ink px-3 py-2 fw-bold crisp-badge" data-i18n="btnViewCert">
+                    Klik untuk Memperbesar
+                  </span>
+                </div>
+              </div>
+
+              <span class="badge rounded-pill bg-brand text-ink fw-bold border border-dark mb-2" data-i18n="cert1Tag">
+                Sertifikat Kompetensi
+              </span>
+              <h3 id="cert1-title" data-i18n="cert1Title" class="font-display h5 fw-bold text-ink mb-2">
+                Sertifikat Pencapaian & Kompetensi
+              </h3>
+              <p data-i18n="cert1Desc" class="text-ink-muted small lh-base fw-medium mb-3">
+                Sertifikat pencapaian dan partisipasi aktif dalam pengembangan kompetensi keahlian siswa TJKT.
+              </p>
+            </div>
+
+            <div class="pt-3 border-top border-2 border-brand-soft d-flex align-items-center justify-content-between">
+              <span class="small fw-bold text-ink-muted">File: sertif1.jpeg</span>
+              <button
+                type="button"
+                onclick="openModal('sertif1.jpeg', document.getElementById('cert1-title').innerText, getFallbackCert1SVG())"
+                class="btn btn-sm bg-brand-soft hover-brand text-ink fw-bold rounded-3 border border-dark"
+              >
+                <span data-i18n="btnPreview">Perbesar Gambar</span> ↗
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Sertifikat 2: sertif-olim.jpeg -->
+        <div class="col-12 col-md-6">
+          <div class="card crisp-card bg-white p-4 h-100 shadow-offset-brand d-flex flex-column justify-content-between cert-card">
+            <div>
+              <div class="cert-media-box position-relative rounded-4 overflow-hidden bg-brand-tint crisp-border mb-4 cursor-pointer"
+                   onclick="openModal('sertif-olim.jpeg', document.getElementById('cert2-title').innerText, getFallbackCertOlimSVG())">
+                <img
+                  src="sertif-olim.jpeg"
+                  alt="Sertifikat Peserta Olimpiade"
+                  class="w-100 h-100 object-fit-cover zoom-img"
+                  onerror="this.onerror=null; this.src=getFallbackCertOlimSVG();"
+                />
+                <div class="cert-overlay d-flex align-items-center justify-content-center">
+                  <span class="badge rounded-pill bg-white text-ink px-3 py-2 fw-bold crisp-badge" data-i18n="btnViewCert">
+                    Klik untuk Memperbesar
+                  </span>
+                </div>
+              </div>
+
+              <span class="badge rounded-pill bg-brand-soft text-ink fw-bold border border-dark mb-2" data-i18n="cert2Tag">
+                Sertifikat Olimpiade
+              </span>
+              <h3 id="cert2-title" data-i18n="cert2Title" class="font-display h5 fw-bold text-ink mb-2">
+                Sertifikat Peserta Olimpiade
+              </h3>
+              <p data-i18n="cert2Desc" class="text-ink-muted small lh-base fw-medium mb-3">
+                Sertifikat keikutsertaan sebagai peserta olimpiade untuk mengasah kemampuan analisis dan daya saing akademik.
+              </p>
+            </div>
+
+            <div class="pt-3 border-top border-2 border-brand-soft d-flex align-items-center justify-content-between">
+              <span class="small fw-bold text-ink-muted">File: sertif-olim.jpeg</span>
+              <button
+                type="button"
+                onclick="openModal('sertif-olim.jpeg', document.getElementById('cert2-title').innerText, getFallbackCertOlimSVG())"
+                class="btn btn-sm bg-brand-soft hover-brand text-ink fw-bold rounded-3 border border-dark"
+              >
+                <span data-i18n="btnPreview">Perbesar Gambar</span> ↗
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACT SECTION (Email & Instagram Pribadi)
+    ========================================================== -->
+    <section id="contact" class="portfolio-section mb-4">
+      <div class="crisp-card bg-brand-soft p-4 p-sm-5 shadow-offset-brand-lg text-center">
+        <span data-i18n="contactBadge" class="badge rounded-pill bg-white text-ink px-3 py-2 text-uppercase fw-bold crisp-border mb-3">
+          Mari Terhubung
+        </span>
+
+        <h2 data-i18n="contactTitle" class="font-display fw-bold text-ink h1 mb-2">
+          Kontak
+        </h2>
+
+        <p data-i18n="contactSubtitle" class="text-ink-muted fw-medium mx-auto mb-4" style="max-width: 560px;">
+          Silakan hubungi saya melalui email atau Instagram pribadi untuk berdiskusi mengenai projek, jaringan komputer, maupun kolaborasi.
+        </p>
+
+        <div class="row g-3 justify-content-center text-start mx-auto" style="max-width: 820px;">
+          <!-- Kartu Email -->
+          <div class="col-12 col-md-6">
+            <div class="bg-white p-3 rounded-4 crisp-border shadow-offset-brand d-flex align-items-center justify-content-between gap-2 h-100">
+              <a href="mailto:chikaanggi989@gmail.com" class="d-flex align-items-center gap-3 text-decoration-none overflow-hidden">
+                <div class="contact-icon-box bg-brand crisp-border rounded-3 d-flex align-items-center justify-content-center text-ink flex-shrink-0">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="text-truncate">
+                  <div data-i18n="contactEmailLabel" class="small fw-bold text-uppercase text-ink-muted" style="font-size: 0.7rem;">Email Pribadi</div>
+                  <div class="fw-bold text-ink small text-truncate">chikaanggi989@gmail.com</div>
+                </div>
+              </a>
+
+              <button
+                type="button"
+                onclick="copyEmail()"
+                class="btn btn-sm tactile-btn bg-brand-soft hover-brand text-ink fw-bold crisp-border rounded-3 flex-shrink-0 d-inline-flex align-items-center gap-1"
+              >
+                <span>📋</span>
+                <span data-i18n="btnCopyEmail">Salin Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kartu Instagram Pribadi -->
+          <div class="col-12 col-md-6">
+            <a
+              href="https://www.instagram.com/_jsscadn?gwpx=ejQydTkwYTJpend0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn bg-white p-3 rounded-4 crisp-border shadow-offset-brand d-flex align-items-center justify-content-between gap-2 text-decoration-none h-100"
+            >
+              <div class="d-flex align-items-center gap-3 overflow-hidden">
+                <div class="contact-icon-box bg-brand-mid crisp-border rounded-3 d-flex align-items-center justify-content-center text-ink flex-shrink-0">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </div>
+                <div class="text-truncate">
+                  <div data-i18n="contactIgLabel" class="small fw-bold text-uppercase text-ink-muted" style="font-size: 0.7rem;">Instagram Pribadi</div>
+                  <div class="fw-bold text-ink small text-truncate">@_jsscadn</div>
+                </div>
+              </div>
+
+              <span class="badge bg-brand text-ink fw-bold crisp-border px-3 py-2 rounded-3 flex-shrink-0">
+                Instagram ↗
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       8. MINIMAL FOOTER
+  ========================================================== -->
+  <footer class="crisp-border-top bg-white py-4 mt-5">
+    <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 small text-ink-muted">
+      <p class="fw-bold text-ink mb-0">
+        © 2026 <span class="font-display fw-bold">JESSICCA DIAN ANGGRAINI</span>. All rights reserved.
+      </p>
+      <p data-i18n="footerTagline" class="fw-semibold mb-0">
+        Siswa SMKN 1 Blitar • Jurusan TJKT
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BOOTSTRAP MODAL LIGHTBOX PREVIEW GAMBAR
+  ========================================================== -->
+  <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content crisp-card bg-white shadow-offset-brand-lg p-2">
+        <div class="modal-header border-0 pb-2">
+          <h5 class="modal-title font-display fw-bold text-ink text-truncate" id="modal-title">Preview Gambar</h5>
+          <button
+            type="button"
+            class="btn btn-sm rounded-circle bg-brand text-ink fw-bold crisp-border d-flex align-items-center justify-content-center"
+            style="width: 36px; height: 36px;"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="modal-body pt-1">
+          <div class="rounded-4 overflow-hidden bg-brand-tint crisp-border d-flex align-items-center justify-content-center">
+            <img id="modal-img" src="" alt="Preview" class="img-fluid" style="max-height: 72vh; object-fit: contain;" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BOOTSTRAP TOAST NOTIFIKASI (SALIN EMAIL)
+  ========================================================== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="copyToast" class="toast align-items-center bg-brand text-ink crisp-card-sm shadow-offset-ink border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex align-items-center px-3 py-2">
+        <div class="toast-body fw-bold d-flex align-items-center gap-2 p-1">
+          <span>✅</span>
+          <span data-i18n="toastCopied">Alamat email berhasil disalin!</span>
+        </div>
+        <button type="button" class="btn-close ms-auto me-1" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- File JavaScript Custom Terpisah -->
+  <script src="script.js"></script>
+</body>
+</html>

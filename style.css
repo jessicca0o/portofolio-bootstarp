@@ -1,0 +1,528 @@
+/* =========================================================
+   STYLE.CSS — JESSICCA DIAN ANGGRAINI PORTFOLIO (BOOTSTRAP 5)
+   Palet Warna Utama: #95b8d1 (Dusty Pastel Blue)
+========================================================= */
+
+:root {
+  --bg-base: #F6F9FC;
+  --ink: #1E2D3D;
+  --ink-muted: #465A6E;
+  --brand: #95b8d1;
+  --brand-dark: #779EB9;
+  --brand-mid: #B8D0E3;
+  --brand-soft: #DCE9F3;
+  --brand-tint: #EDF4F9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--brand);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* =========================================================
+   UTILITY WARNA & BORDER CRISP #95b8d1
+========================================================= */
+.text-ink { color: var(--ink) !important; }
+.text-ink-muted { color: var(--ink-muted) !important; }
+.text-brand { color: var(--brand) !important; }
+.text-brand-dark { color: var(--brand-dark) !important; }
+
+.bg-brand { background-color: var(--brand) !important; }
+.bg-brand-dark { background-color: var(--brand-dark) !important; }
+.bg-brand-mid { background-color: var(--brand-mid) !important; }
+.bg-brand-soft { background-color: var(--brand-soft) !important; }
+.bg-brand-tint { background-color: var(--brand-tint) !important; }
+
+.hover-brand:hover {
+  background-color: var(--brand) !important;
+}
+
+.crisp-border {
+  border: 2px solid var(--ink) !important;
+}
+
+.crisp-border-top {
+  border-top: 2px solid var(--ink) !important;
+}
+
+.crisp-border-bottom {
+  border-bottom: 2px solid var(--ink) !important;
+}
+
+.crisp-badge {
+  border: 2px solid var(--ink) !important;
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.crisp-card {
+  border: 2px solid var(--ink) !important;
+  border-radius: 2rem !important;
+}
+
+.crisp-card-sm {
+  border: 2px solid var(--ink) !important;
+  border-radius: 1.5rem !important;
+}
+
+.shadow-offset-brand {
+  box-shadow: 6px 6px 0px var(--brand) !important;
+}
+
+.shadow-offset-brand-lg {
+  box-shadow: 8px 8px 0px var(--brand) !important;
+}
+
+.shadow-offset-ink {
+  box-shadow: 5px 5px 0px var(--ink) !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* =========================================================
+   NAVBAR & BUTTONS
+========================================================= */
+.glass-nav {
+  background: rgba(246, 249, 252, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.brand-logo-box {
+  background-color: var(--brand);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  transition: background-color 0.2s ease;
+}
+
+.navbar-brand:hover .brand-logo-box {
+  background-color: var(--brand-dark);
+}
+
+.nav-pill-link {
+  color: var(--ink) !important;
+  transition: background-color 0.2s ease;
+}
+
+.nav-pill-link:hover {
+  background-color: var(--brand-soft);
+}
+
+.lang-switcher-pill {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.lang-btn {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.active-lang {
+  background-color: var(--brand) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink) !important;
+}
+
+.crisp-toggler {
+  background-color: var(--brand);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 0.85rem;
+  padding: 0.45rem 0.65rem;
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.crisp-toggler:focus {
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+/* Tombol Tactile */
+.tactile-btn {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.tactile-btn:hover {
+  transform: translate(-2px, -2px);
+}
+
+.tactile-btn:active {
+  transform: translate(2px, 2px);
+}
+
+.btn-brand-primary {
+  background-color: var(--brand);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+.btn-brand-primary:hover {
+  background-color: var(--brand-dark);
+  color: var(--ink);
+}
+
+.btn-brand-white {
+  background-color: #FFFFFF;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0px var(--brand);
+}
+
+.btn-brand-white:hover {
+  background-color: var(--brand-tint);
+  color: var(--ink);
+}
+
+/* =========================================================
+   SPACING SECTION & KOMPONEN SPESIFIK
+========================================================= */
+.portfolio-section {
+  scroll-margin-top: 96px;
+  margin-bottom: 5.5rem;
+}
+
+/* Hero Avatar */
+.hero-avatar-wrapper {
+  width: 265px;
+  height: 265px;
+}
+
+@media (min-width: 576px) {
+  .hero-avatar-wrapper {
+    width: 315px;
+    height: 315px;
+  }
+}
+
+.avatar-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 2rem;
+  border: 2px solid var(--ink);
+}
+
+.avatar-img {
+  border-radius: 1.45rem;
+}
+
+.floating-badge {
+  position: absolute;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.badge-bottom-left {
+  bottom: -14px;
+  left: -12px;
+}
+
+.badge-top-right {
+  top: -14px;
+  right: -12px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--brand-dark);
+  border: 1.5px solid var(--ink);
+}
+
+/* Aksen Hero Avatar */
+.hero-sparkle-top {
+  position: absolute;
+  top: -28px;
+  left: 20px;
+  width: 24px;
+  height: 24px;
+  color: var(--brand-dark);
+  pointer-events: none;
+}
+
+.hero-fish-side {
+  position: absolute;
+  top: 48%;
+  left: -42px;
+  width: 36px;
+  height: 24px;
+  color: var(--brand);
+  pointer-events: none;
+}
+
+.hero-sparkle-bottom {
+  position: absolute;
+  bottom: -24px;
+  right: 26px;
+  width: 20px;
+  height: 20px;
+  color: var(--brand);
+  pointer-events: none;
+}
+
+/* Wadah Gambar Projek & Sertifikat (Anti-Stretch) */
+.project-media-box {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.cert-media-box {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+}
+
+.preview-zoom-btn {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  width: auto !important;
+  height: auto !important;
+  z-index: 2;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.preview-zoom-btn:hover {
+  background-color: var(--brand) !important;
+}
+
+/* Hover Zoom Gambar Projek & Sertifikat */
+.zoom-img {
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .zoom-img,
+.cert-card:hover .zoom-img {
+  transform: scale(1.05);
+}
+
+.cert-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(30, 45, 61, 0.25);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cert-card:hover .cert-overlay {
+  opacity: 1;
+}
+
+/* Box Ikon Skill & Kontak */
+.skill-icon-box {
+  width: 48px;
+  height: 48px;
+}
+
+.contact-icon-box {
+  width: 46px;
+  height: 46px;
+}
+
+/* =========================================================
+   DEKORASI IKAN & SPARKLE BETERBANGAN (TONAL #95b8d1)
+========================================================= */
+.bg-decoration-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+}
+
+.glow-top-left {
+  top: -90px;
+  left: -90px;
+  width: 360px;
+  height: 360px;
+  background-color: rgba(149, 184, 209, 0.28);
+}
+
+.glow-mid-right {
+  top: 32%;
+  right: -110px;
+  width: 400px;
+  height: 400px;
+  background-color: rgba(184, 208, 227, 0.36);
+}
+
+.glow-bottom-left {
+  bottom: 40px;
+  left: 22%;
+  width: 320px;
+  height: 320px;
+  background-color: rgba(220, 233, 243, 0.6);
+}
+
+.floating-accent {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.55;
+  will-change: transform, opacity;
+}
+
+.accent-sparkle-1 { width: 28px; height: 28px; top: 13%; left: 6%; color: var(--brand); }
+.accent-fish-1    { width: 46px; height: 30px; top: 20%; right: 8%; color: var(--brand-dark); }
+.accent-fish-2    { width: 42px; height: 28px; top: 46%; left: 4%; color: var(--brand); }
+.accent-sparkle-2 { width: 32px; height: 32px; top: 56%; right: 5%; color: var(--brand); }
+.accent-sparkle-3 { width: 24px; height: 24px; top: 74%; left: 9%; color: var(--brand-dark); }
+.accent-fish-3    { width: 46px; height: 30px; top: 83%; right: 11%; color: var(--brand); }
+
+.flying-particle {
+  position: absolute;
+  bottom: -44px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.flying-fish {
+  animation: swimUpParticle var(--duration, 18s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.flying-sparkle {
+  animation: sparkleUpParticle var(--duration, 15s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(10px, -18px, 0); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-12px, 16px, 0); }
+}
+
+@keyframes swimRight {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  50% { transform: translate3d(18px, -12px, 0) rotate(4deg); }
+}
+
+@keyframes swimLeft {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(3deg); }
+  50% { transform: translate3d(-18px, -12px, 0) rotate(-4deg); }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { transform: scale(0.9) rotate(0deg); opacity: 0.42; }
+  50% { transform: scale(1.18) rotate(18deg); opacity: 0.78; }
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes swimUpParticle {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-4deg) scale(0.9);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--max-opacity, 0.55);
+  }
+  35% {
+    transform: translate3d(var(--drift-x, 30px), -35vh, 0) rotate(5deg) scale(1);
+  }
+  70% {
+    transform: translate3d(calc(var(--drift-x, 30px) * -0.7), -72vh, 0) rotate(-5deg) scale(1);
+  }
+  88% {
+    opacity: var(--max-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 30px), -108vh, 0) rotate(3deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleUpParticle {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--max-opacity, 0.65);
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 24px), -52vh, 0) rotate(120deg) scale(1.12);
+  }
+  85% {
+    opacity: var(--max-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-x, 24px) * -0.5), -108vh, 0) rotate(240deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.float-slow { animation: floatSlow 8s ease-in-out infinite; }
+.float-reverse { animation: floatReverse 9.5s ease-in-out infinite; }
+.swim-right { animation: swimRight 6.5s ease-in-out infinite; }
+.swim-left { animation: swimLeft 7s ease-in-out infinite; }
+.sparkle-twinkle { animation: sparkleTwinkle 4.5s ease-in-out infinite; }
+.sparkle-twinkle-delay { animation: sparkleTwinkle 5.2s ease-in-out 1.4s infinite; }
+.float-badge-slow { animation: floatBadge 4.5s ease-in-out infinite; }
+.float-badge-reverse { animation: floatBadge 5.2s ease-in-out 0.8s infinite; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand);
+  border-radius: 9999px;
+  border: 2px solid var(--ink);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-slow,
+  .float-reverse,
+  .swim-right,
+  .swim-left,
+  .sparkle-twinkle,
+  .sparkle-twinkle-delay,
+  .float-badge-slow,
+  .float-badge-reverse,
+  .flying-fish,
+  .flying-sparkle {
+    animation: none !important;
+  }
+}
